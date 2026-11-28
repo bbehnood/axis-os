@@ -5,10 +5,15 @@ void kernel_main(void)
 {
     vga_init();
 
-    kprintf(ANSI_GREEN "[INFO] " ANSI_RESET "Kernel initialized!\n");
+    KINFO("Kernel initialized!");
 
-    kprintf(ANSI_BRIGHT_RED "[PANIC] " ANSI_RESET
-                            "Something went terribly wrong!\n");
+    KDEBUG("VGA memory: %p", (void*)0xB8000);
 
-    kprintf(ANSI_YELLOW "[WARN] " ANSI_RESET "Low memory!\n");
+    KWARN("Memory is running low: %u MB", 16);
+
+    KERR("Failed to initialize paging!");
+
+    KCRIT("Kernel integrity check failed!");
+
+    KEMERG("System is going down!");
 }

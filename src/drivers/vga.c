@@ -27,6 +27,17 @@ static uint8_t parameter_count;
 static uint8_t current_parameter;
 static bool    parameter_present;
 
+static const uint8_t ansi_to_vga[] = {
+    0,  // Black
+    4,  // Red
+    2,  // Green
+    6,  // Yellow (Brown)
+    1,  // Blue
+    5,  // Magenta
+    3,  // Cyan
+    7,  // White
+};
+
 static inline uint16_t vga_entry(char c, vga_color_t color)
 {
     return (uint16_t)c | ((uint16_t)color << 8);
@@ -80,19 +91,19 @@ static void ansi_apply_sgr(void)
         }
         else if (code >= 30 && code <= 37)
         {
-            foreground = code - 30;
+            foreground = ansi_to_vga[code - 30];
         }
         else if (code >= 40 && code <= 47)
         {
-            background = code - 40;
+            background = ansi_to_vga[code - 40];
         }
         else if (code >= 90 && code <= 97)
         {
-            foreground = code - 90 + 8;
+            foreground = ansi_to_vga[code - 90] + 8;
         }
         else if (code >= 100 && code <= 107)
         {
-            background = code - 100 + 8;
+            background = ansi_to_vga[code - 100] + 8;
         }
     }
 
