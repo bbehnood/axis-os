@@ -1,20 +1,32 @@
 #include "drivers/vga.h"
 #include "lib/kprintf.h"
-
-#include <stdint.h>
+#include "lib/string.h"
 
 void kernel_main(void)
 {
     vga_init();
-    kprintf("Hello, Kernel!\n");
 
-    kprintf("Number: %d\n", 123);
-    kprintf("Unsigned: %u\n", 4000000000u);
+    char buffer[16];
+    memset(buffer, 'A', 5);
+    buffer[5] = '\0';
 
-    kprintf("Hex: 0x%x\n", 0xDEADBEEF);
-    kprintf("Character: %c\n", 'A');
+    kprintf("memset: %s\n", buffer);
 
-    kprintf("String: %s\n", "Hello World");
+    char source[] = "Kernel";
+    char destination[16];
 
-    kprintf("Pointer: %p\n", (void*)0xB8000);
+    memcpy(destination, source, sizeof(source));
+
+    kprintf("memcpy: %s\n", destination);
+
+    char text[] = "ABCDE";
+
+    memmove(text + 1, text, 4);
+
+    kprintf("memmove: %s\n", text);
+
+    unsigned char a[] = {1, 2, 3};
+    unsigned char b[] = {1, 2, 4};
+
+    kprintf("memcmp: %d\n", memcmp(a, b, 3));
 }
