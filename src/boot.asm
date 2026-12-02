@@ -12,8 +12,12 @@ align 4
 
 section .bss
 align 16
+
+global stack_top
+
 stack_bottom:
     resb 16384
+
 stack_top:
 
 section .text

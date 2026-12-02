@@ -1,3 +1,4 @@
+#include "cpu/gdt/gdt.h"
 #include "drivers/vga.h"
 #include "lib/kprintf.h"
 #include "panic.h"
@@ -7,6 +8,11 @@
 void kernel_main(void)
 {
     vga_init();
+    gdt_init();
+
+    KINFO("Axis OS initialized!");
+    KINFO("GDT loaded successfully.");
+    KINFO("TSS loaded successfully.");
 
     KINFO("Kernel initialized!");
 
