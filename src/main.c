@@ -1,5 +1,8 @@
 #include "drivers/vga.h"
 #include "lib/kprintf.h"
+#include "panic.h"
+
+#include <stddef.h>
 
 void kernel_main(void)
 {
@@ -16,4 +19,6 @@ void kernel_main(void)
     KCRIT("Kernel integrity check failed!");
 
     KEMERG("System is going down!");
+
+    ASSERT(NULL);
 }
